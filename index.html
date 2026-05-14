@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Joke</title>
+</head>
+<style>
+    body {
+        font-family: sans-serif;
+        background-color: #fab22e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        min-height: 100vh;
+    }
+    .container {
+        padding: 50px;
+        background-color: #15161a;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+        flex-direction: column;
+    }
+    span {
+        font-size: 100px;
+    }
+    button {
+        background-color: #fab22e;
+        font-weight: 600;
+        font-size: 20px;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        cursor: pointer;
+        transition: 0.2s ease;
+
+        &:hover{
+            opacity: 0.8;
+            transition: 0.2s ease;
+        }
+    }
+    p {
+        width: 400px;
+        font-size: 18px;
+        color: white;
+        text-align: center;
+        opacity: 0;
+    }
+    .fade {
+        opacity: 1;
+        transition: opacity 1.5s;
+    }
+</style>
+<body>
+    <div class="container">
+        <span>&#128514;</span>
+        <p class="fade"></p>
+        <button>Get random joke</button>
+    </div>
+    <script>
+        const url = 'https://v2.jokeapi.dev/joke/Any?blacklistFlags=nsfw,religious,political,racist,sexist,explicit&type=single'
+        const p = document.querySelector('p')
+        const btn = document.querySelector('button')
+
+        function getJoke() {
+            p.classList.remove('fade')
+            fetch(url).then(data => data.json()).then(response => {
+                p.textContent = response.joke
+                p.classList.add('fade')
+            })
+        }
+
+        btn.addEventListener('click', getJoke)
+        getJoke()
+    </script>
+</body>
+</html>
